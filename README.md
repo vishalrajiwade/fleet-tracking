@@ -1,0 +1,24 @@
+# Fleet Tracking Platform
+
+A learning-first full-stack project built to deeply understand modern Java backend and full-stack development.
+
+## Stack
+
+- Java 21
+- Spring Boot
+- Spring Cloud microservices
+- Kafka
+- Redis
+- PostgreSQL
+- React with TypeScript
+- Docker and Kubernetes
+- AWS
+- GitHub Actions CI/CD
+
+## Services
+
+- `vehicle-service`: vehicle management service
+
+## Current status
+
+Day 1: project setup, Maven, Spring Initializr, first REST endpoint and Actuator health check.
