@@ -23,3 +23,4 @@ A learning-first full-stack project built to deeply understand modern Java backe
 
 Day 1: project setup, Maven, Spring Initializr, first REST endpoint and Actuator health check.
 Day 3: REST vehicle APIs with DTOs, status codes and in-memory storage. Previous: project setup, dependency injection, auto-configuration and bean lifecycle.
+Day 4: validation, duplicate checks and global error handling. Previous: REST vehicle APIs, dependency injection, auto-configuration and project setup.

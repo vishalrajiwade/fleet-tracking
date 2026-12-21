@@ -9,6 +9,7 @@ import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
 import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
 import com.vishal.fleet.vehicle.service.VehicleService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,7 +29,7 @@ public class VehicleController {
     }
 
     @PostMapping
-    public ResponseEntity<VehicleResponse> createVehicle(@RequestBody CreateVehicleRequest request) {
+    public ResponseEntity<VehicleResponse> createVehicle(@Valid @RequestBody CreateVehicleRequest request) {
         VehicleResponse created = vehicleService.createVehicle(request);
         URI location = URI.create("/api/v1/vehicles/" + created.id());
         return ResponseEntity.created(location).body(created);

@@ -3,15 +3,15 @@ package com.vishal.fleet.vehicle.service;
 import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
 import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
+import com.vishal.fleet.vehicle.exception.DuplicateVehicleRegistrationException;
+import com.vishal.fleet.vehicle.exception.VehicleNotFoundException;
 import com.vishal.fleet.vehicle.model.Vehicle;
 import com.vishal.fleet.vehicle.model.VehicleStatus;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -49,6 +49,14 @@ public class VehicleService {
     }
 
     public VehicleResponse createVehicle(CreateVehicleRequest request) {
+        boolean exists = vehicles.values().stream()
+                .anyMatch(vehicle -> vehicle.registrationNumber()
+                        .equalsIgnoreCase(request.registrationNumber()));
+
+        if (exists) {
+            throw new DuplicateVehicleRegistrationException(request.registrationNumber());
+        }
+
         Vehicle vehicle = new Vehicle(
                 UUID.randomUUID(),
                 request.registrationNumber(),
@@ -76,10 +84,7 @@ public class VehicleService {
     public VehicleResponse getVehicle(UUID id) {
         Vehicle vehicle = vehicles.get(id);
         if (vehicle == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Vehicle not found: " + id
-            );
+            throw new VehicleNotFoundException(id);
         }
         return toResponse(vehicle);
     }
