@@ -1,12 +1,16 @@
 package com.vishal.fleet.vehicle.controller;
 
+import java.net.URI;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
+import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
+import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
 import com.vishal.fleet.vehicle.service.VehicleService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/vehicles")
@@ -21,5 +25,22 @@ public class VehicleController {
     @GetMapping("/ping")
     public VehicleStatusResponse ping(){
         return vehicleService.getStatus();
+    }
+
+    @PostMapping
+    public ResponseEntity<VehicleResponse> createVehicle(@RequestBody CreateVehicleRequest request) {
+        VehicleResponse created = vehicleService.createVehicle(request);
+        URI location = URI.create("/api/v1/vehicles/" + created.id());
+        return ResponseEntity.created(location).body(created);
+    }
+
+    @GetMapping
+    public List<VehicleResponse> getVehicles() {
+        return vehicleService.getVehicles();
+    }
+
+    @GetMapping("/{id}")
+    public VehicleResponse getVehicle(@PathVariable UUID id) {
+        return vehicleService.getVehicle(id);
     }
 }

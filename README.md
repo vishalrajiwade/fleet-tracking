@@ -22,3 +22,4 @@ A learning-first full-stack project built to deeply understand modern Java backe
 ## Current status
 
 Day 1: project setup, Maven, Spring Initializr, first REST endpoint and Actuator health check.
+Day 3: REST vehicle APIs with DTOs, status codes and in-memory storage. Previous: project setup, dependency injection, auto-configuration and bean lifecycle.
