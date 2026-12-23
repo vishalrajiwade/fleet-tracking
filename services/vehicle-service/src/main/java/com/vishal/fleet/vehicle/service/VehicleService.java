@@ -1,5 +1,6 @@
 package com.vishal.fleet.vehicle.service;
 
+import com.vishal.fleet.vehicle.config.VehicleProperties;
 import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
 import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
@@ -26,11 +27,13 @@ public class VehicleService {
 
     private static final Logger log = LoggerFactory.getLogger(VehicleService.class);
     private final Clock clock;
+    private final VehicleProperties properties;
 
     private final Map<UUID, Vehicle> vehicles = new ConcurrentHashMap<>();
 
-    public VehicleService(Clock clock) {
+    public VehicleService(Clock clock, VehicleProperties properties) {
         this.clock = clock;
+        this.properties = properties;
         log.info("VehicleService constructor called");
     }
 
@@ -49,6 +52,9 @@ public class VehicleService {
     }
 
     public VehicleResponse createVehicle(CreateVehicleRequest request) {
+        if (vehicles.size() >= properties.maxVehicles()){
+            throw new IllegalStateException("Maximum vehicle limit reached: " + properties.maxVehicles());
+        }
         boolean exists = vehicles.values().stream()
                 .anyMatch(vehicle -> vehicle.registrationNumber()
                         .equalsIgnoreCase(request.registrationNumber()));
@@ -64,7 +70,7 @@ public class VehicleService {
                 request.model(),
                 request.year(),
                 request.type(),
-                VehicleStatus.ACTIVE,
+                properties.defaultStatus(),
                 Instant.now(clock)
         );
 
