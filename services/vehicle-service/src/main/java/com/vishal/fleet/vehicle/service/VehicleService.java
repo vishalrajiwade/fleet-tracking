@@ -4,10 +4,11 @@ import com.vishal.fleet.vehicle.config.VehicleProperties;
 import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
 import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
+import com.vishal.fleet.vehicle.entity.VehicleEntity;
 import com.vishal.fleet.vehicle.exception.DuplicateVehicleRegistrationException;
 import com.vishal.fleet.vehicle.exception.VehicleNotFoundException;
 import com.vishal.fleet.vehicle.model.Vehicle;
-import com.vishal.fleet.vehicle.model.VehicleStatus;
+import com.vishal.fleet.vehicle.repository.VehicleRepository;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.slf4j.Logger;
@@ -28,12 +29,14 @@ public class VehicleService {
     private static final Logger log = LoggerFactory.getLogger(VehicleService.class);
     private final Clock clock;
     private final VehicleProperties properties;
+    private final VehicleRepository vehicleRepository;
 
     private final Map<UUID, Vehicle> vehicles = new ConcurrentHashMap<>();
 
-    public VehicleService(Clock clock, VehicleProperties properties) {
+    public VehicleService(Clock clock, VehicleProperties properties, VehicleRepository vehicleRepository) {
         this.clock = clock;
         this.properties = properties;
+        this.vehicleRepository = vehicleRepository;
         log.info("VehicleService constructor called");
     }
 
@@ -52,19 +55,15 @@ public class VehicleService {
     }
 
     public VehicleResponse createVehicle(CreateVehicleRequest request) {
-        if (vehicles.size() >= properties.maxVehicles()){
-            throw new IllegalStateException("Maximum vehicle limit reached: " + properties.maxVehicles());
-        }
-        boolean exists = vehicles.values().stream()
-                .anyMatch(vehicle -> vehicle.registrationNumber()
-                        .equalsIgnoreCase(request.registrationNumber()));
-
-        if (exists) {
+        if (vehicleRepository.existsByRegistrationNumberIgnoreCase(request.registrationNumber())) {
             throw new DuplicateVehicleRegistrationException(request.registrationNumber());
         }
 
-        Vehicle vehicle = new Vehicle(
-                UUID.randomUUID(),
+        if (vehicleRepository.count() >= properties.maxVehicles()) {
+            throw new IllegalStateException("Maximum vehicle limit reached: " + properties.maxVehicles());
+        }
+
+        VehicleEntity vehicle = new VehicleEntity(
                 request.registrationNumber(),
                 request.make(),
                 request.model(),
@@ -74,37 +73,34 @@ public class VehicleService {
                 Instant.now(clock)
         );
 
-        vehicles.put(vehicle.id(), vehicle);
-        log.info("Created vehicle {} with registration {}", vehicle.id(), vehicle.registrationNumber());
-        return toResponse(vehicle);
+        VehicleEntity saved = vehicleRepository.save(vehicle);
+        return toResponse(saved);
     }
 
-    public List<VehicleResponse> getVehicles() {
-        return
-                vehicles.values().stream()
-                        .sorted(Comparator.comparing(Vehicle::createdAt))
-                        .map(this::toResponse)
-                        .toList();
+    public List<VehicleResponse> listVehicles() {
+        return vehicleRepository.findAllByOrderByCreatedAtAsc()
+                .stream()
+                .map(this::toResponse)
+                .toList();
     }
 
     public VehicleResponse getVehicle(UUID id) {
-        Vehicle vehicle = vehicles.get(id);
-        if (vehicle == null) {
-            throw new VehicleNotFoundException(id);
-        }
+        VehicleEntity vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException(id));
+
         return toResponse(vehicle);
     }
 
-    private VehicleResponse toResponse(Vehicle vehicle) {
+    private VehicleResponse toResponse(VehicleEntity vehicle) {
         return new VehicleResponse(
-                vehicle.id(),
-                vehicle.registrationNumber(),
-                vehicle.make(),
-                vehicle.model(),
-                vehicle.year(),
-                vehicle.type(),
-                vehicle.status(),
-                vehicle.createdAt()
+                vehicle.getId(),
+                vehicle.getRegistrationNumber(),
+                vehicle.getMake(),
+                vehicle.getModel(),
+                vehicle.getYear(),
+                vehicle.getType(),
+                vehicle.getStatus(),
+                vehicle.getCreatedAt()
         );
     }
 }

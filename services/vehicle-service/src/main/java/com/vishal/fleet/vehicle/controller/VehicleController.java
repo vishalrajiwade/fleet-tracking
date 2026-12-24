@@ -37,7 +37,7 @@ public class VehicleController {
 
     @GetMapping
     public List<VehicleResponse> getVehicles() {
-        return vehicleService.getVehicles();
+        return vehicleService.listVehicles();
     }
 
     @GetMapping("/{id}")
