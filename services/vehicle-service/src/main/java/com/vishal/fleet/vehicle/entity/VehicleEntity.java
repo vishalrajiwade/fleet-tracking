@@ -6,6 +6,9 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -13,6 +16,7 @@ import java.util.UUID;
 @Entity
 @Table(name = "vehicles")
 @Getter
+@EntityListeners(AuditingEntityListener.class)
 public class VehicleEntity {
 
     @Id
@@ -39,8 +43,13 @@ public class VehicleEntity {
     @Column(nullable = false, length = 20)
     private VehicleStatus status;
 
+    @CreatedDate
     @Column(nullable = false)
     private Instant createdAt;
+
+    @LastModifiedDate
+    @Column(nullable = false)
+    private Instant updatedAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = true)
     @JoinColumn(name = "driver_id")
@@ -54,8 +63,7 @@ public class VehicleEntity {
             String model,
             int year,
             VehicleType type,
-            VehicleStatus status,
-            Instant createdAt
+            VehicleStatus status
     ) {
         this.registrationNumber = registrationNumber;
         this.make = make;
@@ -63,7 +71,6 @@ public class VehicleEntity {
         this.year = year;
         this.type = type;
         this.status = status;
-        this.createdAt = createdAt;
     }
 
     public void assignDriver(DriverEntity driver) {

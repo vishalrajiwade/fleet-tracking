@@ -6,10 +6,16 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
+import com.vishal.fleet.vehicle.dto.PageResponse;
 import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
+import com.vishal.fleet.vehicle.model.VehicleStatus;
+import com.vishal.fleet.vehicle.model.VehicleType;
 import com.vishal.fleet.vehicle.service.VehicleService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,8 +42,18 @@ public class VehicleController {
     }
 
     @GetMapping
-    public List<VehicleResponse> getVehicles() {
-        return vehicleService.listVehicles();
+    public PageResponse<VehicleResponse> listVehicles(
+            @RequestParam(required = false) VehicleStatus status,
+            @RequestParam(required = false) VehicleType type,
+            @RequestParam(required = false) String search,
+            @PageableDefault(
+                    size = 20,
+                    sort = "createdAt",
+                    direction = Sort.Direction.DESC
+            )
+            Pageable pageable
+    ) {
+        return vehicleService.listVehicles(status, type, search, pageable);
     }
 
     @GetMapping("/{id}")

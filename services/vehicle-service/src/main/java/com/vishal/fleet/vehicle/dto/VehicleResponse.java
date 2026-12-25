@@ -14,6 +14,7 @@ public record VehicleResponse(
         int year,
         VehicleType type,
         VehicleStatus status,
-        Instant createdAt
+        Instant createdAt,
+        Instant updatedAt
 ) {
 }
