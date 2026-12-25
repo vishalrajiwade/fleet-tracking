@@ -21,9 +21,10 @@ A learning-first full-stack project built to deeply understand modern Java backe
 
 ## Current status
 
-Day 1: project setup, Maven, Spring Initializr, first REST endpoint and Actuator health check.
-Day 3: REST vehicle APIs with DTOs, status codes and in-memory storage. Previous: project setup, dependency injection, auto-configuration and bean lifecycle.
-Day 4: validation, duplicate checks and global error handling. Previous: REST vehicle APIs, dependency injection, auto-configuration and project setup.
-Day 5: configuration, profiles, environment variables and typed properties. Previous: validation, global error handling, REST vehicle APIs, dependency injection and project setup.
-Day 6: Spring Data JPA with PostgreSQL persistence, entities, repositories and driver relationship. Previous: configuration profiles, validation, global error handling, REST vehicle APIs and dependency injection.
-Day 7: transactions, JPA auditing, pagination, sorting and filtering for vehicle list. Previous: JPA persistence with PostgreSQL, configuration profiles, validation and global error handling.
+- Day 1: project setup, Maven, Spring Initializr, first REST endpoint and Actuator health check.
+- Day 3: REST vehicle APIs with DTOs, status codes and in-memory storage. Previous: project setup, dependency injection, auto-configuration and bean lifecycle.
+- Day 4: validation, duplicate checks and global error handling. Previous: REST vehicle APIs, dependency injection, auto-configuration and project setup.
+- Day 5: configuration, profiles, environment variables and typed properties. Previous: validation, global error handling, REST vehicle APIs, dependency injection and project setup.
+- Day 6: Spring Data JPA with PostgreSQL persistence, entities, repositories and driver relationship. Previous: configuration profiles, validation, global error handling, REST vehicle APIs and dependency injection.
+- Day 7: transactions, JPA auditing, pagination, sorting and filtering for vehicle list. Previous: JPA persistence with PostgreSQL, configuration profiles, validation and global error handling.
+- Day 8: Flyway database migrations with baseline adoption and fresh-database verification. Previous: transactions, auditing, pagination, sorting, filtering and JPA persistence.
