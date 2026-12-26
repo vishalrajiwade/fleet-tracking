@@ -29,3 +29,4 @@ A learning-first full-stack project built to deeply understand modern Java backe
 - Day 7: transactions, JPA auditing, pagination, sorting and filtering for vehicle list. Previous: JPA persistence with PostgreSQL, configuration profiles, validation and global error handling.
 - Day 8: Flyway database migrations with baseline adoption and fresh-database verification. Previous: transactions, auditing, pagination, sorting, filtering and JPA persistence.
 - Day 9: PostgreSQL indexing, EXPLAIN ANALYZE and query optimisation practice. Previous: Flyway migrations, transactions, auditing, pagination, sorting and filtering.
+- Day 10: Hibernate lazy loading, N+1 detection and EntityGraph fetch fix. Previous: PostgreSQL indexing/EXPLAIN, Flyway migrations, transactions, auditing, pagination, sorting and filtering.

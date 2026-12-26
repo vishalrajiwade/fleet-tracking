@@ -14,6 +14,8 @@ public record VehicleResponse(
         int year,
         VehicleType type,
         VehicleStatus status,
+        UUID driverId,
+        String driverName,
         Instant createdAt,
         Instant updatedAt
 ) {

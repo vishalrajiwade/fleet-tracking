@@ -5,6 +5,7 @@ import com.vishal.fleet.vehicle.dto.CreateVehicleRequest;
 import com.vishal.fleet.vehicle.dto.PageResponse;
 import com.vishal.fleet.vehicle.dto.VehicleResponse;
 import com.vishal.fleet.vehicle.dto.VehicleStatusResponse;
+import com.vishal.fleet.vehicle.entity.DriverEntity;
 import com.vishal.fleet.vehicle.entity.VehicleEntity;
 import com.vishal.fleet.vehicle.exception.DuplicateVehicleRegistrationException;
 import com.vishal.fleet.vehicle.exception.VehicleNotFoundException;
@@ -118,6 +119,7 @@ public class VehicleService {
     }
 
     private VehicleResponse toResponse(VehicleEntity vehicle) {
+        DriverEntity driver = vehicle.getDriver();
         return new VehicleResponse(
                 vehicle.getId(),
                 vehicle.getRegistrationNumber(),
@@ -126,6 +128,8 @@ public class VehicleService {
                 vehicle.getYear(),
                 vehicle.getType(),
                 vehicle.getStatus(),
+                driver != null ? driver.getId() : null,
+                driver != null ? driver.getName() : null,
                 vehicle.getCreatedAt(),
                 vehicle.getUpdatedAt()
         );
